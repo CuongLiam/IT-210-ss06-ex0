@@ -1,0 +1,40 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main-layout">
+
+<div layout:fragment="content">
+
+    <form method="get" th:action="@{/course/list}">
+        <select name="level">
+            <option value="ALL">All</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <input type="number" name="maxPrice" placeholder="Max price"/>
+        <button type="submit">Search</button>
+    </form>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <table border="1">
+        <tr th:each="c : ${courses}">
+            <td th:text="${c.name}"></td>
+
+            <td th:text="${#numbers.formatDecimal(c.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+
+            <td>
+                <a th:href="@{/course/detail/{code}(code=${c.code})}">Detail</a>
+            </td>
+
+            <td>
+                <form th:action="@{/course/delete/{code}(code=${c.code})}" method="post">
+                    <button>Hủy</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+</div>
+</html>

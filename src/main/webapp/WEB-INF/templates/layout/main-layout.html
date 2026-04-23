@@ -1,0 +1,22 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<body>
+
+<header>
+  <h1>EduPath</h1>
+  <p>Learn English - Build Future</p>
+</header>
+
+<nav>
+  <a th:href="@{/course/list}">Danh sách khóa học</a>
+</nav>
+
+<div layout:fragment="content"></div>
+
+<footer>
+  <p>© EduPath</p>
+</footer>
+
+</body>
+</html>
