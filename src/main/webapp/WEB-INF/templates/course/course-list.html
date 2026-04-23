@@ -17,6 +17,7 @@
     </form>
 
     <p th:if="${message}" th:text="${message}"></p>
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
 
     <table border="1">
         <tr th:each="c : ${courses}">
@@ -32,6 +33,9 @@
                 <form th:action="@{/course/delete/{code}(code=${c.code})}" method="post">
                     <button>Hủy</button>
                 </form>
+            </td>
+            <td>
+                <a th:href="@{/course/edit/{code}(code=${c.code})}">Edit</a>
             </td>
         </tr>
     </table>

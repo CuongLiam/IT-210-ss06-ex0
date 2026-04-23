@@ -13,11 +13,16 @@ public class CourseController {
     @Autowired
     private CourseService service;
 
+    @GetMapping
+    public String root() {
+        return "redirect:/course/list";
+    }
+
     // LIST + FILTER
     @GetMapping("/list")
     public String list(
-            @RequestParam(defaultValue = "ALL") String level,
-            @RequestParam(defaultValue = "99999999") double maxPrice,
+            @RequestParam(name = "level", defaultValue = "ALL") String level,
+            @RequestParam(name = "maxPrice", defaultValue = "99999999") double maxPrice,
             Model model) {
 
         var courses = service.filter(level, maxPrice);
@@ -46,7 +51,7 @@ public class CourseController {
 
     // EDIT FORM
     @GetMapping("/edit/{code}")
-    public String edit(@PathVariable String code, Model model) {
+    public String edit(@PathVariable("code") String code, Model model) {
 
         var c = service.findByCode(code);
         if (c == null) return "redirect:/course/list";
@@ -58,12 +63,13 @@ public class CourseController {
     // UPDATE (PRG)
     @PostMapping("/update")
     public String update(@ModelAttribute("course") com.edupath.model.Course course) {
+        service.update(course);
         return "redirect:/course/list";
     }
 
     // DELETE LOGIC
     @PostMapping("/delete/{code}")
-    public String delete(@PathVariable String code, Model model) {
+    public String delete(@PathVariable("code") String code, Model model) {
 
         boolean ok = service.delete(code);
 
@@ -74,4 +80,6 @@ public class CourseController {
 
         return "redirect:/course/list";
     }
+
+
 }

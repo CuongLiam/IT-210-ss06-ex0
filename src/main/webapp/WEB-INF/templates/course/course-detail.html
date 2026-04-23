@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main-layout">
+
+<div layout:fragment="content">
+
+    <h2 th:text="${course.name}"></h2>
+
+    <p><b>Level:</b> <span th:text="${course.level}"></span></p>
+
+    <p>
+        <b>Price:</b>
+        <span th:text="${#numbers.formatDecimal(course.price,0,'COMMA',0,'POINT')} + ' VNĐ'"></span>
+    </p>
+
+    <p><b>Teacher:</b> <span th:text="${course.teacher}"></span></p>
+
+    <p><b>Duration:</b> <span th:text="${course.duration} + ' weeks'"></span></p>
+
+    <p><b>Description:</b> <span th:text="${course.description}"></span></p>
+
+    <p th:if="${course.full}" style="color:red;">HẾT CHỖ</p>
+
+    <a th:href="@{/course/list}">← Back</a>
+
+</div>
+</html>

@@ -1,0 +1,23 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main-layout">
+
+<div layout:fragment="content">
+
+    <h2>Chỉnh sửa khóa học</h2>
+
+    <form th:action="@{/course/update}" th:object="${course}" method="post">
+
+        <input type="hidden" th:field="*{code}" />
+
+        <label>Học phí:</label>
+        <input type="number" th:field="*{price}" />
+
+        <label>Ngày khai giảng:</label>
+        <input type="date" th:field="*{startDate}" />
+
+        <button type="submit">Lưu</button>
+    </form>
+
+</div>
+</html>

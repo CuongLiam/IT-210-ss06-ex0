@@ -39,4 +39,13 @@ public class CourseService {
         Course c = findByCode(code);
         return c != null && c.getStudentCount() == 0;
     }
+
+    public void update(Course updated) {
+        for (Course c : courses) {
+            if (c.getCode().equals(updated.getCode())) {
+                c.setPrice(updated.getPrice());
+                c.setStartDate(updated.getStartDate());
+            }
+        }
+    }
 }
